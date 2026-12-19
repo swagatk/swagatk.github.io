@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Swagat Kumar, PhD — Robot Learning Researcher</title>
+<meta name="description" content="Swagat Kumar, PhD — robotics researcher and engineer working on reinforcement learning, imitation learning and vision-language-action models for real robots.">
+<meta property="og:title" content="Swagat Kumar, PhD — Robot Learning Researcher">
+<meta property="og:description" content="Reinforcement learning, imitation learning and VLA models for real robots. 16+ years across academic research and industrial R&D.">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23004682'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>SK</text></svg>">
+<style>
+  :root {
+    --accent: #004682;
+    --accent-2: #0a6ebd;
+    --ink: #1a2230;
+    --muted: #5a6577;
+    --line: #e3e8ef;
+    --bg: #ffffff;
+    --bg-soft: #f5f7fa;
+    --card: #ffffff;
+    --radius: 12px;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --accent: #6fb3ff;
+      --accent-2: #9ccbff;
+      --ink: #e6ebf2;
+      --muted: #9aa6b8;
+      --line: #2a3342;
+      --bg: #0f141b;
+      --bg-soft: #151c25;
+      --card: #18202b;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16.5px;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .brand { font-weight: 700; color: var(--ink); letter-spacing: .2px; }
+  nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+  nav ul a { color: var(--muted); font-size: 15px; }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+  @media (max-width: 760px) { nav ul { display: none; } }
+
+  /* Hero */
+  header.hero { padding: 72px 0 56px; background: var(--bg-soft); border-bottom: 1px solid var(--line); }
+  .hero .wrap { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 5vw, 48px); line-height: 1.1; margin: 0 0 10px; letter-spacing: -.5px; }
+  .hero .tagline { font-size: clamp(18px, 2.3vw, 21px); color: var(--accent); font-weight: 600; margin: 0 0 18px; }
+  .hero p.lead { color: var(--muted); max-width: 640px; margin: 0 0 24px; }
+  .hero .meta { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-size: 15px; margin-bottom: 26px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 600;
+    border: 1px solid var(--line); color: var(--ink); background: var(--card);
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+  .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .btn.primary:hover { background: var(--accent-2); color: #fff; }
+  @media (prefers-color-scheme: dark) { .btn.primary, .btn.primary:hover { color: #0f141b; } }
+  .btn svg { width: 17px; height: 17px; fill: currentColor; }
+  .avatar {
+    width: 168px; height: 168px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    display: grid; place-items: center; color: #fff; font-size: 56px; font-weight: 700;
+    box-shadow: 0 12px 30px rgba(0,70,130,.22);
+  }
+  @media (max-width: 760px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .avatar { width: 110px; height: 110px; font-size: 38px; order: -1; }
+  }
+
+  /* Stats */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: -32px; position: relative; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; }
+  .stat b { display: block; font-size: 28px; color: var(--accent); line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 14px; }
+  @media (max-width: 760px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Sections */
+  section { padding: 64px 0 8px; }
+  h2 {
+    font-size: 26px; margin: 0 0 24px; letter-spacing: -.2px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h3 { margin: 0 0 4px; font-size: 18px; }
+  p { margin: 0 0 14px; }
+
+  /* Cards */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+    padding: 22px; display: flex; flex-direction: column; transition: border-color .15s, transform .15s;
+  }
+  .card:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .card p { color: var(--muted); font-size: 15.5px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 14px; }
+  .tag {
+    font-size: 12.5px; padding: 3px 9px; border-radius: 999px;
+    background: color-mix(in srgb, var(--accent) 10%, transparent); color: var(--accent); font-weight: 600;
+  }
+  .card .link { font-weight: 600; font-size: 15px; }
+
+  /* Timeline */
+  .timeline { position: relative; padding-left: 26px; border-left: 2px solid var(--line); }
+  .job { position: relative; padding-bottom: 30px; }
+  .job::before {
+    content: ""; position: absolute; left: -33px; top: 6px; width: 12px; height: 12px;
+    border-radius: 50%; background: var(--bg); border: 3px solid var(--accent);
+  }
+  .job .head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 16px; }
+  .job .when { color: var(--muted); font-size: 14.5px; font-weight: 600; white-space: nowrap; }
+  .job .org { color: var(--muted); font-style: italic; margin-bottom: 8px; }
+  .job ul { margin: 6px 0 0; padding-left: 20px; }
+  .job li { margin-bottom: 5px; }
+  .job.small { padding-bottom: 14px; }
+  .job.small .org { margin-bottom: 0; }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: 220px 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+  .skills > div { padding: 14px 18px; border-bottom: 1px solid var(--line); }
+  .skills > div:nth-last-child(-n+2) { border-bottom: none; }
+  .skills .k { font-weight: 700; background: var(--bg-soft); }
+  .skills .v { color: var(--muted); font-size: 15.5px; }
+  @media (max-width: 760px) {
+    .skills { grid-template-columns: 1fr; }
+    .skills .k { border-bottom: none; padding-bottom: 4px; }
+    .skills > div:nth-last-child(2) { border-bottom: none; }
+  }
+
+  /* Lists */
+  ul.plain { padding-left: 20px; margin: 0; }
+  ul.plain li { margin-bottom: 8px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  @media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+  .edu { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px dashed var(--line); }
+  .edu:last-child { border-bottom: none; }
+  .edu span { color: var(--muted); white-space: nowrap; }
+
+  .callout {
+    background: color-mix(in srgb, var(--accent) 8%, var(--card));
+    border: 1px solid color-mix(in srgb, var(--accent) 25%, var(--line));
+    border-radius: var(--radius); padding: 22px 24px;
+  }
+
+  footer { margin-top: 72px; padding: 32px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: 14.5px; }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Swagat Kumar</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Swagat Kumar, PhD</h1>
+      <p class="tagline">Robot Learning Researcher · Reinforcement Learning, Imitation Learning &amp; VLA Models</p>
+      <p class="lead">I make learning-based control work on real robots — from simulation to deployment on physical hardware. 16+ years across academic research and industrial R&amp;D.</p>
+      <div class="meta">
+        <span>📍 Ormskirk, Lancashire, UK</span>
+        <span>🎓 Senior Lecturer, Edge Hill University</span>
+        <span>🛂 UK Permanent Resident · open to relocation</span>
+      </div>
+      <div class="btns">
+        <a class="btn primary" href="mailto:swagat.kumar@gmail.com">
+          <svg viewBox="0 0 24 24"><path d="M2 5.5A2.5 2.5 0 0 1 4.5 3h15A2.5 2.5 0 0 1 22 5.5v13a2.5 2.5 0 0 1-2.5 2.5h-15A2.5 2.5 0 0 1 2 18.5v-13Zm2.3-.5 7.7 6.2L19.7 5H4.3ZM20 6.6l-7.4 6a1 1 0 0 1-1.2 0L4 6.6v11.9c0 .3.2.5.5.5h15c.3 0 .5-.2.5-.5V6.6Z"/></svg>
+          Email
+        </a>
+        <a class="btn" href="https://github.com/swagatk" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.9 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5Z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://scholar.google.com/citations?user=gXORbx0AAAAJ&amp;hl=en" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M12 2 1 9l11 7 9-5.7V17h2V9L12 2Zm-6.5 9.6V16c0 2.2 2.9 4 6.5 4s6.5-1.8 6.5-4v-4.4L12 15.7l-6.5-4.1Z"/></svg>
+          Google Scholar
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/swagat-kumar-58b75a67/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24"><path d="M20.4 2H3.6C2.7 2 2 2.7 2 3.6v16.8c0 .9.7 1.6 1.6 1.6h16.8c.9 0 1.6-.7 1.6-1.6V3.6c0-.9-.7-1.6-1.6-1.6ZM8 19H5V9.5h3V19ZM6.5 8.2a1.7 1.7 0 1 1 0-3.5 1.7 1.7 0 0 1 0 3.5ZM19 19h-3v-4.6c0-1.1 0-2.5-1.5-2.5S12.8 13 12.8 14.3V19h-3V9.5h2.8v1.3h.1c.4-.7 1.4-1.5 2.8-1.5 3 0 3.6 2 3.6 4.6V19Z"/></svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+    <div class="avatar" aria-hidden="true">SK</div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><b>16+</b><span>years in robotics R&amp;D</span></div>
+    <div class="stat"><b>60+</b><span>peer-reviewed papers</span></div>
+    <div class="stat"><b>2,500+</b><span>citations · h-index 23</span></div>
+    <div class="stat"><b>10+</b><span>patents, several granted in the US</span></div>
+  </div>
+
+  <section id="about">
+    <h2>About</h2>
+    <p>I'm a robotics researcher with 16+ years spanning academic research and industrial R&amp;D, focused on making learning-based control work on real robots. My current work improves lightweight <strong>vision–language–action (VLA)</strong> models for edge deployment through task-specific LoRA adaptation and residual reinforcement learning, and I've written an open-source textbook on deep reinforcement learning.</p>
+    <p>Earlier research covered manipulation and grasping, visual servoing, hand–eye coordination, navigation and SLAM, and vision-based UAV control, published at ICRA, IROS, CVPR, ECCV and IJCAI.</p>
+    <p>I spent seven years at <strong>Tata Consultancy Services</strong> leading a 30+ person robotics R&amp;D team whose prototypes moved into production for customers, and was industry lead for the team placed <strong>4th in the Amazon Robotics Challenge 2017</strong>.</p>
+  </section>
+
+  <section id="research">
+    <h2>Current Research &amp; Open Source</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Efficient VLA policies for edge devices</h3>
+        <div class="tags"><span class="tag">SmolVLA</span><span class="tag">LoRA</span><span class="tag">Residual RL</span><span class="tag">LIBERO</span></div>
+        <p>Improving the lightweight SmolVLA model on LIBERO manipulation benchmarks with task-specific LoRA adapters, residual RL on top of the VLA policy (PPO, SAC, gated and diffusion-based residuals), visual prompting with GroundingDINO, and a failure taxonomy built from systematic failure-data collection.</p>
+        <a class="link" href="https://github.com/swagatk/efficient_vla" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>Open textbook: Deep Reinforcement Learning</h3>
+        <div class="tags"><span class="tag">DQN</span><span class="tag">PPO</span><span class="tag">SAC</span><span class="tag">Gymnasium</span></div>
+        <p>A book with accompanying implementations, from MDPs, dynamic programming, Monte Carlo and TD learning through DQN, policy gradients, actor–critic methods and Soft Actor-Critic, evaluated on Gymnasium control, Atari and Fetch manipulation tasks.</p>
+        <a class="link" href="https://github.com/swagatk/rl_book" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>iVisAssist: on-device multimodal AI</h3>
+        <div class="tags"><span class="tag">LLM / VLM</span><span class="tag">RAG</span><span class="tag">Raspberry Pi</span><span class="tag">Edge AI</span></div>
+        <p>An assistive device for blind and visually impaired users on Raspberry Pi, with a hybrid architecture that switches between on-device (offline) and cloud (online) LLM/VLM models and uses RAG for hands-free interaction.</p>
+        <a class="link" href="https://github.com/swagatk/iVisAssist" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+      <article class="card">
+        <h3>Real-robot system building — Unibots 2026</h3>
+        <div class="tags"><span class="tag">ROS2</span><span class="tag">SLAM</span><span class="tag">YOLO</span><span class="tag">Arduino</span></div>
+        <p>A differential-drive competition robot designed and built from scratch: Arduino for real-time sensor and actuator control, Raspberry Pi for decision making, YOLO and AprilTag perception, and ROS2 SLAM.</p>
+        <a class="link" href="https://github.com/swagatk/unibots2026" target="_blank" rel="noopener">View on GitHub →</a>
+      </article>
+    </div>
+  </section>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="timeline">
+      <div class="job">
+        <div class="head"><h3>Senior Lecturer in Computer Science</h3><span class="when">2019 – present</span></div>
+        <div class="org">Edge Hill University, Ormskirk, UK</div>
+        <p>Research in robot learning and embodied AI; teaching in computer science. I run the university robotics club and mentor student teams for robotics competitions.</p>
+      </div>
+      <div class="job">
+        <div class="head"><h3>Senior Scientist — Robotics &amp; Autonomous Systems R&amp;D</h3><span class="when">2012 – 2019</span></div>
+        <div class="org">Tata Consultancy Services (TCS), Bangalore, India</div>
+        <p>Headed a 30+ person R&amp;D team developing robotic prototypes, many of which have since moved into production and are deployed for customers.</p>
+        <ul>
+          <li><strong>Amazon Robotics Challenge 2017 (Nagoya):</strong> industry lead for the IITK–TCS team, 4th place in the autonomous warehouse pick-and-stow competition.</li>
+          <li><strong>Vision-guided manipulation:</strong> eye-in-hand pick-and-place for objects of varied shapes and sizes, with collision avoidance and path planning; automated palletising and truck loading/unloading.</li>
+          <li><strong>Deep-learning perception</strong> for object recognition, segmentation, OCR and depth estimation.</li>
+          <li><strong>MoPicker</strong> autonomous mobile robot for in-house goods movement, and a <strong>cloud robotics platform</strong> for managing heterogeneous robots over the internet.</li>
+          <li>10+ patents (several granted in the US) and 3 white papers; captured requirements directly with customers worldwide.</li>
+        </ul>
+      </div>
+      <div class="job small">
+        <div class="head"><h3>Assistant Professor</h3><span class="when">2010 – 2012</span></div>
+        <div class="org">IIT Jodhpur, India</div>
+      </div>
+      <div class="job small">
+        <div class="head"><h3>Postdoctoral Researcher</h3><span class="when">2009 – 2010</span></div>
+        <div class="org">Kyushu University, Fukuoka, Japan</div>
+      </div>
+      <div class="job small">
+        <div class="head"><h3>Visiting Researcher</h3><span class="when">2008 – 2009</span></div>
+        <div class="org">Ulster University, UK</div>
+      </div>
+      <p style="color:var(--muted);margin-top:4px">Earlier research: manipulation and grasping, visual servoing, hand–eye coordination, vision-based UAV control, navigation, topological mapping and SLAM.</p>
+    </div>
+  </section>
+
+  <section id="skills">
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <div class="k">Robot learning</div>
+      <div class="v">Deep RL (DQN family, PPO, DDPG, SAC, A2C/A3C), residual RL, imitation learning; VLA models (SmolVLA), parameter-efficient fine-tuning (LoRA); LIBERO, Gymnasium, Gymnasium-Robotics</div>
+      <div class="k">Vision &amp; foundation models</div>
+      <div class="v">Object detection and segmentation (YOLO), open-vocabulary detection (GroundingDINO), monocular depth estimation, OCR; LLM/VLM, RAG, Ollama, LangChain; OpenCV, MediaPipe, PCL</div>
+      <div class="k">ML frameworks</div>
+      <div class="v">PyTorch, TensorFlow 2 / Keras, TensorFlow Probability</div>
+      <div class="k">Robotics</div>
+      <div class="v">ROS / ROS2, Nav2, MoveIt2, SROS2, Gazebo, Webots; visual servoing, hand–eye calibration, motion planning with collision avoidance, SLAM</div>
+      <div class="k">Hardware</div>
+      <div class="v">Manipulators: UR5/UR10, ABB IRB140, Schunk PowerCube · Mobile: MetraLabs SCITOS G5, Pioneer P3DX, Adept PatrolBot, TurtleBot · UAVs · NVIDIA Jetson, Raspberry Pi, Arduino · LiDAR, RealSense/Kinect, IMUs</div>
+      <div class="k">Engineering</div>
+      <div class="v">Python, C/C++, MATLAB; Linux (20+ years); Git, Docker; AI-assisted development (GitHub Copilot, Claude Code)</div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <h2>Publications &amp; Patents</h2>
+    <ul class="plain">
+      <li><strong>60+ peer-reviewed papers</strong> (about 10 journal, 50+ conference), one book and one book chapter — about 2,500 citations, h-index 23, i10-index 42.</li>
+      <li>Venues include <strong>ICRA, IROS, CVPR, ECCV and IJCAI</strong>; journals include IEEE Transactions on Neural Networks, IEEE Transactions on Systems, Man and Cybernetics, and Robotics and Autonomous Systems.</li>
+      <li><strong>10+ patents</strong>, several granted in the US; 3 industry white papers.</li>
+    </ul>
+    <p style="margin-top:14px"><a href="https://scholar.google.com/citations?user=gXORbx0AAAAJ&amp;hl=en" target="_blank" rel="noopener">Full publication list on Google Scholar →</a></p>
+  </section>
+
+  <section id="education">
+    <div class="two">
+      <div>
+        <h2>Education</h2>
+        <div class="edu"><div><strong>PhD, Electrical Engineering</strong><br>IIT Kanpur, India</div><span>2009</span></div>
+        <div class="edu"><div><strong>Master's, Electrical Engineering</strong><br>IIT Kanpur, India</div><span>2004</span></div>
+        <div class="edu"><div><strong>Bachelor's, Electrical Engineering</strong><br>North Orissa University, India</div><span>2001</span></div>
+      </div>
+      <div>
+        <h2>Service &amp; Recognition</h2>
+        <ul class="plain">
+          <li>Senior Member, IEEE · Member, BCS · Life Member, Robotics Society of India</li>
+          <li>Associate Editor, IEEE RO-MAN and <em>Advanced Robotics</em></li>
+          <li>Reviewer for AAAI, IJCAI, ICRA, IROS, RO-MAN, IEEE T-Mech, IEEE TSMC and RAS</li>
+          <li>PI / Co-PI on government-funded national and international research projects</li>
+          <li>Invited speaker at conferences, forums and institutes in India and abroad</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <div class="callout">
+      <p style="margin-bottom:16px">I'm interested in research scientist and research engineer roles in robot learning — taking algorithms from simulation to deployment on physical robots. UK Permanent Resident with full right to work; no sponsorship required.</p>
+      <div class="btns">
+        <a class="btn primary" href="mailto:swagat.kumar@gmail.com">swagat.kumar@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/swagat-kumar-58b75a67/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/swagatk" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Swagat Kumar</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
+</footer>
+<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+</body>
+</html>
