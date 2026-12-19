@@ -8,6 +8,7 @@
 <meta property="og:title" content="Swagat Kumar, PhD — Robot Learning Researcher">
 <meta property="og:description" content="Reinforcement learning, imitation learning and VLA models for real robots. 16+ years across academic research and industrial R&D.">
 <meta property="og:type" content="profile">
+<meta property="og:image" content="https://swagatk.github.io/profile.jpg">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23004682'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' font-family='Arial' font-weight='700' font-size='28' fill='white'>SK</text></svg>">
 <style>
   :root {
@@ -82,14 +83,14 @@
   @media (prefers-color-scheme: dark) { .btn.primary, .btn.primary:hover { color: #0f141b; } }
   .btn svg { width: 17px; height: 17px; fill: currentColor; }
   .avatar {
-    width: 168px; height: 168px; border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent), var(--accent-2));
-    display: grid; place-items: center; color: #fff; font-size: 56px; font-weight: 700;
-    box-shadow: 0 12px 30px rgba(0,70,130,.22);
+    display: block; width: 200px; height: 200px; border-radius: 50%;
+    object-fit: cover; background: var(--card);
+    border: 4px solid var(--card);
+    box-shadow: 0 0 0 2px var(--accent), 0 12px 30px rgba(0,70,130,.22);
   }
   @media (max-width: 760px) {
     .hero .wrap { grid-template-columns: 1fr; }
-    .avatar { width: 110px; height: 110px; font-size: 38px; order: -1; }
+    .avatar { width: 128px; height: 128px; order: -1; }
   }
 
   /* Stats */
@@ -217,7 +218,7 @@
         </a>
       </div>
     </div>
-    <div class="avatar" aria-hidden="true">SK</div>
+    <img class="avatar" src="profile.jpg" alt="Photo of Swagat Kumar" width="480" height="480">
   </div>
 </header>
 
